@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Delete your account · Vest</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap" rel="stylesheet" />
+
+  <!-- Self-contained on purpose: the live site (the vest-site repo) has no
+       shared stylesheet, so this file is copied there as-is. Styles match
+       its support page. -->
+  <style>
+    :root {
+      --accent: #EF8E6B;
+      --bg: #F4EFEA;
+      --surface: #FFFFFF;
+      --border: #E9E2E7;
+      --text: #332E38;
+      --muted: #6E6873;
+      --serif: 'Newsreader', Georgia, serif;
+      --sans: 'Figtree', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--sans);
+      color: var(--text);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.7;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .wrap { width: 100%; max-width: 720px; margin: 0 auto; padding: 0 24px; }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 20px 0;
+    }
+    header .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .wordmark {
+      font-family: var(--serif);
+      font-size: 20px;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .wordmark:hover { text-decoration: none; opacity: 0.8; }
+
+    .hero {
+      padding: 56px 0 40px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 48px;
+    }
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(28px, 5vw, 40px);
+      font-weight: 400;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .content { padding-bottom: 80px; }
+
+    h2 {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 400;
+      margin: 40px 0 12px;
+    }
+    p { margin-bottom: 14px; font-size: 15px; }
+    ul, ol {
+      margin: 10px 0 14px 20px;
+      font-size: 15px;
+    }
+    li { margin-bottom: 6px; }
+
+    .callout {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin: 24px 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 22px;
+      margin: 18px 0;
+    }
+    .card h3 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    footer a { color: var(--muted); }
+    footer a:hover { color: var(--text); text-decoration: underline; }
+    .footer-links { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-bottom: 10px; }
+
+    .btn {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 14px 26px;
+      border: 0;
+      border-radius: 14px;
+      background: #B5483D;
+      color: #fff;
+      font-family: var(--sans);
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:disabled { opacity: 0.6; cursor: default; }
+    .error { color: #B5483D; margin-top: 16px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="wrap">
+      <a class="wordmark" href="../">Vest</a>
+      <a href="../support/" style="font-size:14px;color:var(--muted)">Support</a>
+    </div>
+  </header>
+
+  <!--
+    The link in the deletion email lands here. Opening the page deletes
+    nothing: mail scanners fetch every link, so only the button below posts
+    the token to the account-deletion Edge Function. See
+    supabase/functions/account-deletion/index.ts.
+  -->
+  <div class="wrap">
+    <div class="hero">
+      <div id="ask">
+        <h1>Delete your Vest account?</h1>
+        <p>This removes your Value Score, history, habits, goals, journal, coach chats and friends for good. It can't be undone.</p>
+        <p>A Vest subscription is billed by Apple and keeps running until you cancel it in iPhone Settings, your name, Subscriptions.</p>
+        <button id="confirm" class="btn" type="button">Delete forever</button>
+        <p id="error" class="error" hidden></p>
+      </div>
+
+      <div id="done" hidden>
+        <h1>Your account is deleted.</h1>
+        <p>Everything attached to it is gone, and a receipt is on its way to your inbox. You can close this page.</p>
+      </div>
+
+      <div id="dead" hidden>
+        <h1>This link has expired.</h1>
+        <p>Deletion links work once, for 24 hours. Ask for a new one in the app: Profile, Settings, Account, Delete account. Or write to <a href="mailto:support@getvest.app">support@getvest.app</a> and we'll do it for you.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-links">
+        <a href="../">Home</a>
+        <a href="../privacy/">Privacy Policy</a>
+        <a href="../terms/">Terms of Service</a>
+        <a href="../support/">Support</a>
+      </div>
+      <div>&copy; 2026 Vest. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var ENDPOINT = 'https://yxnmwjcgxcejzbcvzrbz.supabase.co/functions/v1/account-deletion';
+      var token = new URLSearchParams(location.search).get('t') || '';
+
+      function show(id) {
+        ['ask', 'done', 'dead'].forEach(function (k) {
+          document.getElementById(k).hidden = k !== id;
+        });
+      }
+      if (!/^[A-Za-z0-9_-]{43}$/.test(token)) return show('dead');
+
+      var btn = document.getElementById('confirm');
+      var err = document.getElementById('error');
+      btn.addEventListener('click', function () {
+        btn.disabled = true;
+        btn.textContent = 'Deleting...';
+        err.hidden = true;
+        fetch(ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'confirm', token: token })
+        })
+          .then(function (res) {
+            if (res.ok) return show('done');
+            if (res.status === 410) return show('dead');
+            throw new Error('http_' + res.status);
+          })
+          .catch(function () {
+            btn.disabled = false;
+            btn.textContent = 'Delete forever';
+            err.textContent = "That didn't go through. Check your connection and try again.";
+            err.hidden = false;
+          });
+      });
+    })();
+  </script>
+</body>
+</html>
