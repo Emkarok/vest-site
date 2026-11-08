@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Join me on Vest</title>
+  <meta name="description" content="A friend invited you to Vest. Your life, priced like a market. Free on the App Store." />
+  <meta property="og:title" content="Join me on Vest" />
+  <meta property="og:description" content="A friend invited you to Vest: one Value Score, built from five life domains. Free on the App Store." />
+  <meta property="og:type" content="website" />
+  <meta name="apple-itunes-app" content="app-id=6787424790" />
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
+  <!--
+    GitHub Pages has no rewrites, so this file is the site's 404 page AND the
+    no-app landing for the two link shapes the app shares:
+
+      /i/<CODE>   an invite (invite gate, docs/design/invite-gate). Shows whose
+                  invite it is (invite_code_owner, 0065, anon may call it),
+                  the code, and Get Vest. Tapping Get Vest copies the code first,
+                  so onboarding's invite step finds it on the clipboard after the
+                  install (inviteCodeFrom accepts the bare code).
+      /c/<id>     a challenge share card's link. There is no public challenge
+                  read yet, so it says a friend shared a challenge and sends to
+                  the store; the app finds it in For You once they're in.
+
+    Anything else is a plain "page not found". The status is 404 for all three,
+    which browsers ignore; there is no apple-app-site-association yet, so these
+    links open here rather than in the app.
+  -->
+  <style>
+    :root {
+      --accent: #2A2A2E; --accent-rgb: 42, 42, 46;
+      --background: #F2F2F3; --surface: #FBFBFB;
+      --text-primary: #1C1C1E; --text-muted: #55555A; --text-on-accent: #FFFFFF;
+      --border: rgba(51, 46, 56, 0.08); --glass: rgba(255, 255, 255, 0.62);
+      --dawn-1: #ECECED; --dawn-3: #F7F7F7;
+      --up: #2FA36B;
+      --font-serif: 'Newsreader', Georgia, serif;
+      --font-sans: 'Figtree', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --accent: #F2F2F3; --accent-rgb: 242, 242, 243; --text-on-accent: #1C1C1E;
+        --background: #121214; --surface: #1C1C1F;
+        --text-primary: #F2F2F3; --text-muted: #A1A1A6;
+        --border: rgba(255, 255, 255, 0.10); --glass: rgba(255, 255, 255, 0.06);
+        --dawn-1: #161618; --dawn-3: #0E0E10;
+        --up: #3FBE82;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { min-height: 100%; }
+    body {
+      font-family: var(--font-sans); color: var(--text-primary);
+      background: linear-gradient(165deg, var(--dawn-1), var(--dawn-3)) fixed, var(--background);
+      display: flex; align-items: center; justify-content: center;
+      min-height: 100vh; min-height: 100dvh; padding: 24px 16px;
+      -webkit-font-smoothing: antialiased; text-align: center;
+    }
+    main { width: 100%; max-width: 380px; }
+    .wordmark { font-family: var(--font-serif); font-weight: 600; font-size: 22px; letter-spacing: -0.01em; color: var(--text-muted); }
+    h1 { font-family: var(--font-serif); font-weight: 600; font-size: 34px; line-height: 1.15; letter-spacing: -0.01em; margin: 18px 0 8px; }
+    .tag { color: var(--text-muted); font-size: 16px; line-height: 1.45; margin-bottom: 24px; }
+    .ticket {
+      background: var(--glass); border: 1px solid var(--border); border-radius: 24px;
+      padding: 22px 20px; margin-bottom: 22px;
+      -webkit-backdrop-filter: saturate(160%) blur(18px); backdrop-filter: saturate(160%) blur(18px);
+      box-shadow: 0 8px 24px rgba(70, 55, 90, 0.10);
+    }
+    .who { display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: 600; font-size: 15px; }
+    .who img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; background: var(--surface); }
+    .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 1.4px; color: var(--text-muted); text-transform: uppercase; margin-top: 18px; }
+    .code { font-weight: 700; font-size: 34px; letter-spacing: 8px; margin: 6px 0 2px; padding-left: 8px; font-variant-numeric: tabular-nums; }
+    .copy {
+      font: 600 14px var(--font-sans); color: var(--text-primary); background: transparent;
+      border: 1px solid var(--border); border-radius: 999px; padding: 8px 16px; margin-top: 10px; cursor: pointer;
+    }
+    .copy.done { color: var(--up); }
+    .btn {
+      display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%;
+      font: 600 17px var(--font-sans); padding: 17px 24px; border-radius: 14px; border: 0; cursor: pointer;
+      text-decoration: none; background: var(--accent); color: var(--text-on-accent);
+      box-shadow: 0 8px 20px rgba(var(--accent-rgb), 0.22);
+      -webkit-tap-highlight-color: transparent; transition: opacity 120ms;
+    }
+    .btn:active, .copy:active { opacity: 0.8; }
+    .btn svg { width: 20px; height: 20px; fill: currentColor; }
+    .steps { text-align: left; margin: 22px auto 0; max-width: 320px; color: var(--text-muted); font-size: 14px; line-height: 1.5; list-style: none; counter-reset: s; }
+    .steps li { counter-increment: s; display: flex; gap: 10px; margin-top: 8px; }
+    .steps li::before { content: counter(s); flex: 0 0 22px; height: 22px; border-radius: 50%; border: 1px solid var(--border); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; color: var(--text-primary); }
+    .note { color: var(--text-muted); font-size: 14px; margin-top: 14px; line-height: 1.45; }
+    .link { display: inline-block; margin-top: 18px; color: var(--text-muted); font-size: 15px; text-decoration: underline; text-underline-offset: 3px; }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) { .btn, .copy { transition: none; } }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="wordmark">Vest</div>
+
+    <section id="invite" hidden>
+      <h1 id="invite-title">You’re invited</h1>
+      <p class="tag">Your life, priced like a market. One score from five parts of your life, moving with what you do each day.</p>
+      <div class="ticket">
+        <div class="who"><img id="who-img" alt="" src="/assets/avatars/av01.png" /><span id="who-name">A friend’s invite</span></div>
+        <div class="eyebrow">Your invite code</div>
+        <div class="code" id="code">------</div>
+        <button class="copy" id="copy" type="button">Copy code</button>
+      </div>
+      <a id="get-btn" class="btn" href="https://apps.apple.com/app/id6787424790">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.63c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.15.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.42-3.65zM14.1 5.9c.63-.77 1.06-1.83.94-2.9-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.27z"/></svg>
+        Get Vest on the App Store
+      </a>
+      <p class="note" id="copy-note">Tapping it copies your code too.</p>
+      <ol class="steps">
+        <li>Get Vest from the App Store. It’s free.</li>
+        <li>When setup asks for an invite code, tap Paste. Your code is already copied.</li>
+        <li>You and your friend are connected the moment you finish.</li>
+      </ol>
+      <p class="note" id="android-note" hidden>Vest is on iPhone for now. Android is on the way, so keep your code.</p>
+    </section>
+
+    <section id="challenge" hidden>
+      <h1>Join my challenge</h1>
+      <p class="tag">A friend shared a challenge on Vest. Get the app, and it’s waiting for you in For You on the Social tab.</p>
+      <a id="ch-btn" class="btn" href="https://apps.apple.com/app/id6787424790">Get Vest on the App Store</a>
+      <p class="note" id="ch-android" hidden>Vest is on iPhone for now. Android is on the way.</p>
+    </section>
+
+    <section id="missing" hidden>
+      <h1>Page not found</h1>
+      <p class="tag">That page isn’t here. It may have moved.</p>
+      <a class="btn" href="/">Go to getvest.app</a>
+    </section>
+  </main>
+
+  <script>
+  (function () {
+    var APP_ID = '6787424790';
+    var PT = '129121857';
+    var SUPABASE_URL = 'https://yxnmwjcgxcejzbcvzrbz.supabase.co';
+    // Public anon key (RLS-protected, the same one /config.js ships).
+    var ANON = 'sb_publishable_Bwdhx2tT8jMAJa7k2Iwe-A_FlkRWsaV';
+    var POSTHOG_KEY = 'phc_AThe2U9LmLSVzqBZbVmjVu27g2nSWZs7w534ALNvg5o5';
+    var POSTHOG_HOST = 'https://us.i.posthog.com';
+
+    var path = location.pathname.replace(/\/+$/, '');
+    var inviteMatch = /^\/i\/([A-Za-z0-9]{6})$/.exec(path);
+    var challengeMatch = /^\/c\/([A-Za-z0-9-]{8,64})$/.exec(path);
+    var ua = navigator.userAgent || '';
+    var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    var android = /Android/i.test(ua);
+    var inApp = /Instagram|FBAN|FBAV|FB_IAB|FBIOS|TikTok|musical_ly|BytedanceWebview|Snapchat|Twitter|LinkedInApp|Barcelona|Telegram|\bLine\//i.test(ua);
+
+    var distinctId;
+    try { distinctId = sessionStorage.getItem('vest.link.id'); } catch (e) {}
+    if (!distinctId) {
+      distinctId = 'link_' + Math.random().toString(36).slice(2) + Date.now().toString(36);
+      try { sessionStorage.setItem('vest.link.id', distinctId); } catch (e) {}
+    }
+    function track(event, extra) {
+      var props = {
+        platform: ios ? 'ios' : android ? 'android' : 'desktop', in_app_browser: inApp,
+        $current_url: location.href, $referrer: document.referrer || '$direct',
+        $lib: 'vest-link', $process_person_profile: false
+      };
+      for (var k in extra) props[k] = extra[k];
+      var body = JSON.stringify({ api_key: POSTHOG_KEY, event: event, distinct_id: distinctId, properties: props });
+      var url = POSTHOG_HOST + '/i/v0/e/';
+      try { if (navigator.sendBeacon && navigator.sendBeacon(url, new Blob([body], { type: 'text/plain' }))) return; } catch (e) {}
+      try { fetch(url, { method: 'POST', body: body, keepalive: true, mode: 'no-cors' }); } catch (e) {}
+    }
+
+    function storeUrl(ct) {
+      var https = 'https://apps.apple.com/app/apple-store/id' + APP_ID + '?pt=' + PT + '&ct=' + encodeURIComponent(ct) + '&mt=8';
+      return inApp && ios ? https.replace(/^https:/, 'itms-apps:') : https;
+    }
+
+    function copy(text) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text).then(function () { return true; }, fallback);
+      } catch (e) {}
+      return Promise.resolve(fallback());
+      function fallback() {
+        try {
+          var t = document.createElement('textarea');
+          t.value = text; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+          document.body.appendChild(t); t.select(); t.setSelectionRange(0, text.length);
+          var ok = document.execCommand('copy'); document.body.removeChild(t); return ok;
+        } catch (e) { return false; }
+      }
+    }
+
+    if (inviteMatch) {
+      var code = inviteMatch[1].toUpperCase();
+      document.title = 'Join me on Vest · ' + code;
+      document.getElementById('invite').hidden = false;
+      document.getElementById('code').textContent = code;
+      track('invite_link_opened', { code_length: code.length });
+
+      var copyBtn = document.getElementById('copy');
+      copyBtn.addEventListener('click', function () {
+        copy(code).then(function (ok) {
+          copyBtn.textContent = ok ? 'Copied' : 'Copy failed, type it in';
+          copyBtn.classList.toggle('done', !!ok);
+        });
+        track('invite_code_copied');
+      });
+
+      var get = document.getElementById('get-btn');
+      if (android) {
+        get.hidden = true;
+        document.getElementById('copy-note').hidden = true;
+        document.getElementById('android-note').hidden = false;
+        document.querySelector('#invite .steps').hidden = true;
+      } else {
+        get.href = storeUrl('invite');
+        // Copy inside the tap (a user gesture), then follow the link.
+        get.addEventListener('click', function (e) {
+          e.preventDefault();
+          track('invite_store_tapped');
+          var go = function () { location.href = get.href; };
+          copy(code).then(go, go);
+          setTimeout(go, 600);
+        });
+      }
+
+      // Whose invite: one row for an exact code, nothing otherwise.
+      fetch(SUPABASE_URL + '/rest/v1/rpc/invite_code_owner', {
+        method: 'POST',
+        headers: { apikey: ANON, Authorization: 'Bearer ' + ANON, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ p_code: code })
+      }).then(function (r) { return r.ok ? r.json() : []; }).then(function (rows) {
+        var o = rows && rows[0];
+        if (!o) return;
+        var name = (o.display_name || '').trim();
+        var first = name ? name.split(/\s+/)[0] : '';
+        document.getElementById('invite-title').textContent = first ? first + ' invited you' : 'A friend invited you';
+        document.getElementById('who-name').textContent = first ? first + '’s invite' : 'A friend’s invite';
+        var img = document.getElementById('who-img');
+        if (o.photo_path) {
+          img.src = SUPABASE_URL + '/storage/v1/object/public/avatars/' + String(o.photo_path).split('/').map(encodeURIComponent).join('/');
+        } else {
+          var i = Number(o.avatar_index);
+          if (Number.isInteger(i) && i >= 0 && i < 25) img.src = '/assets/avatars/av' + (i + 1 < 10 ? '0' : '') + (i + 1) + '.png';
+        }
+      }).catch(function () {});
+    } else if (challengeMatch) {
+      document.title = 'Join my challenge on Vest';
+      document.getElementById('challenge').hidden = false;
+      track('challenge_link_opened');
+      var ch = document.getElementById('ch-btn');
+      if (android) { ch.hidden = true; document.getElementById('ch-android').hidden = false; }
+      else {
+        ch.href = storeUrl('challenge');
+        ch.addEventListener('click', function () { track('challenge_store_tapped'); });
+      }
+    } else {
+      document.title = 'Page not found · Vest';
+      document.getElementById('missing').hidden = false;
+    }
+  })();
+  </script>
+</body>
+</html>
