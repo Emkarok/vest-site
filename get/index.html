@@ -21,6 +21,7 @@
     - Android: there is no Android app yet, so it says so and offers to open the site in Chrome.
     - Desktop: a QR code of this page for the phone.
     Every visit and tap is sent to PostHog (anonymous, no cookies, no person profile).
+    ?ct=<name> is sent to Apple as the campaign name unchanged (else the source is).
     The source is ?s=, then ?utm_source=, then the in-app browser's name, then the referrer.
   -->
   <style>
@@ -125,6 +126,9 @@
 
     var source = (params.get('s') || params.get('utm_source') || inApp || refHost || 'direct')
       .toLowerCase().replace(/[^a-z0-9._-]/g, '').slice(0, 30) || 'direct';
+    // ?ct= is passed to Apple exactly as written (the name from App Store Connect's campaign
+    // link, 40 chars max), so Apple's campaign and PostHog's campaign property are one name.
+    var ct = (params.get('ct') || '').trim().slice(0, 40);
     var platform = ios ? 'ios' : android ? 'android' : 'desktop';
 
     var distinctId;
@@ -138,7 +142,7 @@
       if (!POSTHOG_KEY || POSTHOG_KEY.indexOf('__') === 0) return;
       var props = {
         source: source, platform: platform, in_app_browser: inApp || 'none',
-        campaign: params.get('utm_campaign') || params.get('c') || null,
+        campaign: ct || params.get('utm_campaign') || params.get('c') || null,
         from_ad: params.has('fbclid') || params.has('ttclid'),
         $current_url: location.href, $referrer: document.referrer || '$direct',
         $lib: 'vest-link', $process_person_profile: false
@@ -152,7 +156,7 @@
       try { fetch(url, { method: 'POST', body: body, keepalive: true, mode: 'no-cors' }); } catch (e) {}
     }
 
-    var query = (PT ? 'pt=' + PT + '&ct=' + encodeURIComponent(source) + '&' : '') + 'mt=8';
+    var query = (PT ? 'pt=' + PT + '&ct=' + encodeURIComponent(ct || source) + '&' : '') + 'mt=8';
     var storeHttps = 'https://apps.apple.com/app/apple-store/id' + APP_ID + '?' + query;
     // Inside a webview the https link just loads the store's web page in that webview.
     // itms-apps:// is handed to iOS, which opens the App Store app: that is the escape.
