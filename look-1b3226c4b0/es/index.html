@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="es" dir="ltr">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vest: pequeños ayudantes para tareas largas</title>
+<meta name="description" content="Dale a Tick un recado, un plan o una tarea que lleva semanas. Él y sus vesties siguen trabajando en ello, día y noche. Gratis en iPhone, sin anuncios.">
+<link rel="icon" href="../files/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vest">
+<meta property="og:url" content="https://getvest.app/look-1b3226c4b0/es/">
+<meta property="og:title" content="Vest: pequeños ayudantes para tareas largas">
+<meta property="og:description" content="Dale a Tick un recado, un plan o una tarea que lleva semanas. Él y sus vesties siguen trabajando en ello, día y noche. Gratis en iPhone, sin anuncios.">
+<meta property="og:image" content="https://getvest.app/look-1b3226c4b0/files/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6787424790">
+<meta name="theme-color" content="#111A2A">
+<link rel="preload" href="../files/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../files/site.css?v=07fd91de">
+<script>(()=>{const h=new Date().getHours(),d=document.documentElement;d.classList.add('js');d.dataset.hour=h<6||h>20?'night':h<9?'dawn':h<17?'day':'dusk'})()</script>
+<script type="application/json" id="strings">{"lang":"es","soundon":"Activar el sonido","soundoff":"Quitar el sonido","soon":"Próximamente","today":"Ya en Vest","j1":"La pizza de siempre","j2":"Un reembolso","j3":"Entradas de concierto","j4":"Trabajar de noche","j5":"Buenos días","j6":"Un pasaporte nuevo","j7":"Una fiesta de cumpleaños","j8":"Fin de semana para dos","j9":"Comprar, arreglar, vender","j10":"Vaciar el armario","j11":"Encontrar apartamento","j12":"Aprender un idioma","j13":"Una pequeña tienda","d1":"Encontró una por 72 $. Dijiste que sí.","d4":"Llegó. Con polvo, pero funciona.","d7":"Te mandó una guía de limpieza de 20 minutos.","d11":"Hiciste tres fotos. Él escribió el anuncio.","d15":"Preguntaron once personas. Contestó a todas.","d19":"Una de ellas ofreció 140 $.","d23":"Vendida. 68 $ más que al empezar.","words":"olá|obrigado|a conta, por favor","q1":"«Recuérdame llamar a mamá el domingo».","a1":"Listo. El aviso llega el domingo, a la hora que elijas.","q2":"«25 minutos de concentración, desde ya».","a2":"Pone el temporizador y se queda en tu pantalla bloqueada hasta que termina.","q3":"«Busca la semana más barata para volar a casa».","a3":"Mira también los días de alrededor y te trae tres opciones.","q4":"«Cancela las suscripciones que no uso».","a4":"Él hace la lista. Tú marcas las que se van.","q5":"«Un regalo de cumpleaños para mi hermana, por menos de 50 $».","a5":"Tres ideas, un toque, y llega el día justo.","q6":"«Contesta los correos fáciles».","a6":"Los escribe todos. No se envía nada hasta que lo hayas mirado.","q7":"«Planifica nuestras cenas, cada semana».","a7":"Cinco cenas, una compra, nada de lo que dijiste que odias.","q8":"«Prepárame para correr 10 km».","a8":"Un plan que se mueve cuando se mueve tu semana.","q9":"«Vigila esta lámpara hasta que esté a mitad de precio».","a9":"Mira cada día y no dice nada hasta que lo está.","own":"O tu propia tarea","ownok":"Entendido. Dile lo mismo a Tick en la app.","q":"Pizza para cuatro, 38,50 $, en la puerta a las 19:⁠40. ¿La pido?","okd":"Hecho. Te aviso cuando esté en la puerta.","noped":"De acuerdo. No se pidió nada.","mkh":"Haz uno a tu gusto","mkshape":"Forma","mktex":"Acabado","mkwear":"Accesorio","mkcol":"Color","ball":"Bola","cloud":"Nube","star":"Estrella","block":"Bloque","triangle":"Triángulo","capsule":"Judía","star6":"Seis puntas","matte":"Mate","pearl":"Perla","plush":"Peluche","voxel":"Cubos","lowpoly":"Facetas","flat":"Plano","cap":"Gorra","beanie":"Gorro","phones":"Auriculares","glasses":"Gafas de sol","bow":"Lazo","none":"Nada","hello1":"Hola. Me pongo a ello.","hello2":"Sigue con lo tuyo, yo me encargo.","hello3":"Pregunto antes de que algo cueste dinero.","oven":"El horno dice 12 minutos más.","stock":"Preguntamos en cuatro tiendas. Una lo tenía.","emails":"Primero, los correos fáciles.","parcel":"Tu paquete está a tres calles.","hold":"Número 14 en la cola. Puedo esperar.","front":"Llegamos una hora antes.","listings":"Cuarenta anuncios leídos. Dos valen la pena.","price":"Los martes bajan los precios. Estoy esperando.","morning":"Buenos días. Hoy, primero una cosa.","form":"La página 3 pide tu dirección anterior.","secret":"Ella cree que es una cena tranquila.","flights":"Tengo los vuelos.","room":"Tengo la habitación. Con balcón.","shutter":"El obturador solo tenía polvo.","asked":"Preguntaron tres. Uno dijo que sí.","jumper":"El jersey azul se vendió en una hora.","balcony":"Este tiene balcón. Y un bar ruidoso.","verb":"Primero, otra vez la palabra de ayer.","orders":"Once pedidos antes de comer.","mine":"Me hiciste tú. Ahora vivo aquí."}</script>
+<script src="../files/three.min.js" defer></script>
+<script src="../files/vest.js?v=07fd91de" defer></script>
+</head>
+<body style="--n:19">
+<div class="skies" aria-hidden="true"><i class="sky s0"></i><i class="sky s1"></i><i class="sky s2"></i><i class="sky s3"></i><i class="sky s5"></i><canvas id="stars"></canvas></div>
+<canvas id="planet" aria-hidden="true"></canvas>
+<div class="bubble" id="bubble" role="status"></div>
+
+<header class="bar">
+  <a class="mark" href="#top"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 1C13 8 16 11 23 12 16 13 13 16 12 23 11 16 8 13 1 12 8 11 11 8 12 1Z"/></svg>Vest</a>
+  <nav><button class="round" id="sound" aria-pressed="false" aria-label="Activar el sonido"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.2L12 18.5v-13L7.2 9.5Z"/><path class="off" d="m16 9.5 5 5m0-5-5 5"/><path class="wave" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg></button><a class="textlink" href="../blog/index.html">Blog</a><a class="btn small" href="https://apps.apple.com/app/apple-store/id6787424790?pt=129121857&amp;ct=website&amp;mt=8">Descargar Vest</a></nav>
+</header>
+
+<main id="top">
+<div class="story" id="story">
+  <section class="stop hero" data-stop="0"><div class="pin">
+    <h1><span class="row"><span>Pequeños ayudantes</span></span> <span class="row dim"><span>para tareas largas.</span></span></h1>
+    <div class="under">
+      <p class="lead">Dale a Tick un recado, un plan o una tarea que lleva semanas. Él y sus vesties siguen en ello, día y noche.</p>
+      <div class="go"><a class="btn" href="https://apps.apple.com/app/apple-store/id6787424790?pt=129121857&amp;ct=website&amp;mt=8">Descargar Vest</a><p class="hint">Toca a cualquiera del planeta y pregúntale qué hace.</p></div>
+    </div>
+  </div></section>
+  <section class="stop" data-stop="1" style="--len:210"><div class="pin">
+    <h2>«La pizza de siempre, para cuatro».</h2>
+    <p>Encuentra el sitio, llena la cesta y te pregunta una vez antes de pagar. Luego la sigue hasta tu puerta.</p>
+    <span class="soon">Próximamente</span>
+  </div></section>
+  <section class="stop" data-stop="2" style="--len:190"><div class="pin">
+    <h2>«El hervidor llegó roto. Que me devuelvan el dinero».</h2>
+    <p>Buscan la norma, escriben la carta y esperan una hora al teléfono, para que no lo hagas tú.</p>
+    <span class="soon">Próximamente</span>
+  </div></section>
+  <section class="stop" data-stop="3" style="--len:190"><div class="pin">
+    <h2>«Dos entradas, antes de que se agoten».</h2>
+    <p>Están en la cola mucho antes de que abra. Tú estás cenando.</p>
+    <span class="soon">Próximamente</span>
+  </div></section>
+  <section class="stop" data-stop="4" style="--len:170"><div class="pin">
+    <h2>Son las 3 de la mañana. Ellos siguen en ello.</h2>
+    <p>Tu móvil puede estar apagado. El trabajo se hace en nuestro lado, y la respuesta te espera cuando lo mires.</p>
+  </div></section>
+  <section class="stop" data-stop="5" style="--len:160"><div class="pin">
+    <h2>A la hora del desayuno, ya está hecho.</h2>
+    <p>Te despiertas con respuestas, y con lo único por lo que vale la pena empezar.</p>
+  </div></section>
+  <section class="stop" data-stop="6" style="--len:190"><div class="pin">
+    <h2>«Renueva mi pasaporte».</h2>
+    <p>Rellena los formularios, encuentra una cita libre y te dice qué foto aceptarán. Tú solo firmas.</p>
+    <span class="soon">Próximamente</span>
+  </div></section>
+  <section class="stop" data-stop="7" style="--len:200"><div class="pin">
+    <h2>«Treinta personas el sábado, y ella no puede enterarse».</h2>
+    <p>La tarta, la lista, la música y una buena excusa para sacarla de casa. Saben guardar un secreto.</p>
+    <span class="soon">Próximamente</span>
+  </div></section>
+  <section class="stop" data-stop="8" style="--len:180"><div class="pin">
+    <h2>«Un fin de semana en Lisboa, para dos».</h2>
+    <p>Uno busca los vuelos, otro la habitación, otro mira tu calendario. Recibes un plan, no veinte pestañas.</p>
+    <span class="soon">Próximamente</span>
+  </div></section>
+  <section class="stop long" data-stop="9" style="--len:420"><div class="pin">
+    <h2>«Compra una cámara vieja, arréglala y véndela por más».</h2>
+    <div class="days"><div class="day"><small>Día</small><b id="day">1</b></div><p id="dayline">Encontró una por 72 $. Dijiste que sí.</p></div>
+    <span class="soon">Próximamente</span>
+  </div></section>
+  <section class="stop" data-stop="10" style="--len:210"><div class="pin">
+    <h2>«Vacía este armario».</h2>
+    <p>Tú haces las fotos. Ellos ponen los precios, contestan a todos y llaman al mensajero, hasta que los estantes queden libres.</p>
+    <span class="soon">Próximamente</span>
+  </div></section>
+  <section class="stop" data-stop="11" style="--len:210"><div class="pin">
+    <h2>«Encuéntranos un apartamento con balcón».</h2>
+    <p>Leen cada anuncio nuevo, cada mañana, el tiempo que haga falta. A ti solo te llegan los buenos.</p>
+    <span class="soon">Próximamente</span>
+  </div></section>
+  <section class="stop" data-stop="12" style="--len:200"><div class="pin">
+    <h2>«Portugués para junio».</h2>
+    <p>Diez minutos al día, en un hueco que de verdad tienes. Si tu semana cambia, el plan cambia con ella.</p>
+    <span class="soon">Próximamente</span>
+  </div></section>
+  <section class="stop" data-stop="13" style="--len:230"><div class="pin">
+    <h2>«Convierte mis velas en una pequeña tienda».</h2>
+    <p>Tú las haces. Ellos toman los pedidos, cuentan las existencias y se encargan del papeleo aburrido.</p>
+    <span class="soon">Próximamente</span>
+  </div></section>
+</div>
+<button class="alljobs" id="alljobs" aria-haspopup="dialog">Todas las tareas</button>
+<dialog id="joblist" aria-label="Todas las tareas"><form method="dialog"><button class="round" aria-label="Cerrar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></form><ol id="jobnames"></ol></dialog>
+
+<section class="ask" id="ask">
+  <div class="askhead"><h2>¿Qué les dejarías a ellos?</h2>
+    <div class="tabs" role="tablist" aria-label="Cuánto dura la tarea">
+      <button role="tab" data-tab="0" aria-selected="true">En un minuto</button><button role="tab" data-tab="1" aria-selected="false">Para esta noche</button><button role="tab" data-tab="2" aria-selected="false">Durante semanas</button>
+    </div>
+  </div>
+  <div class="askbody"><div class="asks" id="asks" role="tabpanel"></div>
+    <form class="ownjob" id="own"><input id="ownjob" type="text" maxlength="80" autocomplete="off" enterkeyhint="go" placeholder="O tu propia tarea" aria-label="O tu propia tarea"><button class="btn small">Muéstrame</button><p id="ownsay" role="status"></p></form></div>
+  <canvas id="swarm" aria-hidden="true"></canvas>
+</section>
+
+<section class="yes" id="yes">
+  <div class="yestext"><h2>Preguntan antes de gastar.</h2>
+  <p class="lead">No se compra, envía ni vende nada hasta que digas que sí.</p></div>
+  <div class="yesplay">
+    <canvas id="asker" aria-hidden="true"></canvas>
+    <div class="note"><p id="q" role="status">Pizza para cuatro, 38,50 $, en la puerta a las 19:⁠40. ¿La pido?</p><div class="answers"><button class="btn small" id="ok">Sí, adelante</button><button class="btn small quiet" id="nope">Hoy no</button></div></div>
+  </div>
+</section>
+
+<section class="maker" id="maker">
+  <div class="stagebox"><canvas id="mine" aria-hidden="true"></canvas></div>
+  <div class="tools"><h2>Haz uno a tu gusto</h2>
+    <div class="set" data-key="shape" role="group" aria-label="Forma"></div>
+    <div class="set" data-key="tex" role="group" aria-label="Acabado"></div>
+    <div class="set" data-key="wear" role="group" aria-label="Accesorio"></div>
+    <div class="set dots" data-key="col" role="group" aria-label="Color"></div>
+    <p class="moved" id="moved" role="status" hidden>Ahora vive en el planeta. <a href="#top">Ve a verlo</a></p>
+  </div>
+</section>
+
+<section class="plans">
+  <div class="big"><b>15</b><p>mensajes al día con Tick, gratis. Sin anuncios.</p></div>
+  <div class="big"><b>80</b><p>mensajes al día con Premium. Por mes o por año.</p></div>
+  <div class="own"><h3>O trae la IA que ya pagas. Gratis y sin límite diario.</h3><span class="soon">Próximamente</span></div>
+</section>
+
+<section class="end" id="end">
+  <div class="endtext"><h2>¿Quién se lleva tu primera tarea?</h2><a class="btn" href="https://apps.apple.com/app/apple-store/id6787424790?pt=129121857&amp;ct=website&amp;mt=8">Descargar Vest</a></div>
+  <div class="word" aria-hidden="true">Vest</div>
+  <canvas id="pile" aria-hidden="true"></canvas>
+</section>
+</main>
+<footer><span>Vest</span><a href="../blog/index.html">Blog</a><a href="../legal/index.html">Privacidad y condiciones</a><a href="../support/index.html">Ayuda</a><label><span class="sr">Idioma</span><select id="lang"><option lang="en" value="../index.html">English</option><option lang="es" value="../es/index.html" selected>Español</option><option lang="pt" value="../pt/index.html">Português</option><option lang="de" value="../de/index.html">Deutsch</option><option lang="fr" value="../fr/index.html">Français</option><option lang="uk" value="../uk/index.html">Українська</option><option lang="ru" value="../ru/index.html">Русский</option><option lang="zh-Hans" value="../zh-Hans/index.html">简体中文</option><option lang="zh-Hant" value="../zh-Hant/index.html">繁體中文（台灣）</option><option lang="zh-HK" value="../zh-HK/index.html">繁體中文（香港）</option><option lang="ja" value="../ja/index.html">日本語</option><option lang="ko" value="../ko/index.html">한국어</option><option lang="ar" value="../ar/index.html">العربية</option></select></label></footer>
+</body>
+</html>
