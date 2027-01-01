@@ -34,7 +34,7 @@ canvas{display:block}
 .s2{background:linear-gradient(#1A3062,#3A61AC 55%,#7FA6E8)}
 .s3{background:linear-gradient(#05070D,#0A101D 50%,#182544)}
 .s5{background:linear-gradient(#213C75,#4A74C2 50%,#B4CCF5)}
-#planet{position:fixed;inset:0;width:100%;height:100lvh;z-index:2;pointer-events:none}
+#planet{position:fixed;inset:0;width:100%;height:100lvh;z-index:2;pointer-events:none;will-change:transform}
 .bar{position:fixed;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;height:76px;padding:0 clamp(20px,3.4vw,56px)}
 .bar::before{content:"";position:absolute;inset:0 0 -24px;z-index:-1;pointer-events:none;background:linear-gradient(var(--bg) 62%,transparent);opacity:0;transition:opacity .3s}.bar.solid::before{opacity:1}
 .bar nav{display:flex;align-items:center;gap:clamp(8px,1.4vw,20px)}
